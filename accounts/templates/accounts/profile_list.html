@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profiles</title>
+</head>
+<body>
+    <h1>All Profiles</h1>
+    <p><a href="{% url 'profile_add' %}">+ Add Profile</a></p>
+
+    {% for profile in profiles %}
+        <div style="margin:10px 0;">
+            <strong>{{ profile.name }}</strong><br>
+            {% if profile.profile_pic %}
+                <img src="{{ profile.profile_pic.url }}" width="150" height="150" style="object-fit:cover; border:1px solid #ccc;">
+            {% else %}
+                <p>No image uploaded.</p>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>No profiles yet.</p>
+    {% endfor %}
+</body>
+</html>
